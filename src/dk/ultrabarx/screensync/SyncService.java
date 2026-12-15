@@ -49,8 +49,8 @@ public class SyncService extends Service implements DisplayManager.DisplayListen
   if(wakeTask!=null)wakeTask.cancel(false);
   long wait=timing.remaining(SystemClock.elapsedRealtime());
   if(wait>0)wakeTask=worker.schedule(()->sync(),wait,TimeUnit.MILLISECONDS);
+  else worker.execute(()->sync());
   Log.i("VivoSync","display="+state+" requested="+next+" wakeDelay="+wait+" enabled="+enabled);
-  worker.execute(()->sync());
  }
  public void onDisplayChanged(int id){if(id==Display.DEFAULT_DISPLAY)update();}
  public void onDisplayAdded(int id){onDisplayChanged(id);}

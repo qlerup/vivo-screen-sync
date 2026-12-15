@@ -4,9 +4,17 @@ Keep VivoCube screens in sync with the CoreBAR screen. This is a standalone
 **Core app (`corebar-app`)**, not a widget or a preset. It runs on Core without
 Studio remaining open after setup.
 
+## 1.1.1 update
+
+When the service starts or restarts with Core awake, the Cubes keep their
+current state during the wake delay. Earlier versions could send a screen-off
+command to every configured Cube during this interval, including during Deploy.
+Repeated wake events keep the original deadline. A real sleep event still
+switches the screens off immediately.
+
 ## Use
 
-Install **Vivo Screen Sync 1.1.0** from App & Plugin Store with Studio 0.45.0
+Install **Vivo Screen Sync 1.1.1** from App & Plugin Store with Studio 0.45.0
 or newer. Keep Core and the intended VivoCubes connected.
 
 1. Open **Design & actions** and drag Vivo Screen Sync into **Background apps**.
@@ -74,14 +82,16 @@ hardware testing remain required.
 
 The physical test with two VivoCubes covered sleep, wake and reboot. Studio
 setup on CB01 was also verified with saved Follow Core settings and Android
-reported the foreground service running. The 1.1.0 APK passed static checks.
-A physical upgrade of an existing 1.0.1 installation remains unverified.
+reported the foreground service running. Those hardware tests covered earlier versions.
+The 1.1.1 timing tests cover service startup, repeated events, sleep during a
+pending wake, zero delay and Always on. A physical upgrade to 1.1.1 has not
+been tested.
 
 Screens may wake at slightly different times. Unknown or AOD states leave the
 Vivo displays as they are. An unavailable module can delay other modules, and
 the foreground notification reports retries. Target Android API 28, minimum 26.
 
-## Studio settings API 1 (1.1.0)
+## Studio settings API 1 (since 1.1.0)
 
 Requires Studio 0.45.0+ for the shared settings interface. The root
 `studio-settings.json` equals the descriptor embedded at assets/studio-settings.json

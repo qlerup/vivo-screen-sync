@@ -9,6 +9,7 @@ final class WakeTiming {
   if(!follow)wakeAt=now;
   requested=next;
  }
- synchronized int target(long now){return requested==1 && now<wakeAt?0:requested;}
+ // During a pending wake leave the displays untouched. Zero is a real OFF command.
+ synchronized int target(long now){return requested==1 && now<wakeAt?-1:requested;}
  synchronized long remaining(long now){return requested==1?Math.max(0,wakeAt-now):0;}
 }
